@@ -1,0 +1,37 @@
+{
+  "test_rows": 42560,
+  "test_frauds": 52,
+  "model_version": "1.0.0",
+  "results": {
+    "dummy_no_fraud": {
+      "business_cost": 6428.88,
+      "pr_auc": 0.0012
+    },
+    "logreg_balanced": {
+      "pr_auc": 0.6991,
+      "precision": 0.65,
+      "recall": 0.75,
+      "f1": 0.6964,
+      "flagged": 60,
+      "business_cost": 2542.4,
+      "recall_at_p80": 0.7115
+    },
+    "lightgbm": {
+      "pr_auc": 0.7685,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "flagged": 52,
+      "business_cost": 2502.4,
+      "recall_at_p80": 0.75
+    },
+    "lightgbm_at_0.5": {
+      "pr_auc": 0.7685,
+      "precision": 0.9737,
+      "recall": 0.7115,
+      "f1": 0.8222,
+      "flagged": 38,
+      "business_cost": 2493.06
+    }
+  }
+}

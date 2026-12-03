@@ -1,0 +1,114 @@
+{
+  "env": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+    "server": "uvicorn, 1 worker",
+    "url": "http://127.0.0.1:55145"
+  },
+  "sequential_single": {
+    "n": 1000,
+    "mean": 17.869,
+    "p50": 17.599,
+    "p95": 21.158,
+    "p99": 23.287,
+    "max": 36.14,
+    "errors": 0,
+    "throughput_rps": 56.0
+  },
+  "concurrent_single": {
+    "n": 1000,
+    "mean": 442.021,
+    "p50": 332.858,
+    "p95": 1167.4,
+    "p99": 1632.063,
+    "max": 2738.472,
+    "concurrency": 16,
+    "errors": 0,
+    "throughput_rps": 36.1
+  },
+  "batch": {
+    "100": {
+      "n": 20,
+      "mean": 39.791,
+      "p50": 39.681,
+      "p95": 43.911,
+      "p99": 44.936,
+      "max": 45.192,
+      "records_per_sec": 2520.0
+    },
+    "1000": {
+      "n": 20,
+      "mean": 118.099,
+      "p50": 114.793,
+      "p95": 124.493,
+      "p99": 176.753,
+      "max": 189.818,
+      "records_per_sec": 8711.0
+    }
+  },
+  "robustness": [
+    {
+      "case": "valid",
+      "status": 200
+    },
+    {
+      "case": "2 missing PCA features (null)",
+      "status": 200
+    },
+    {
+      "case": "9 missing PCA features",
+      "status": 422
+    },
+    {
+      "case": "missing required Amount",
+      "status": 422
+    },
+    {
+      "case": "negative Amount",
+      "status": 422
+    },
+    {
+      "case": "string in numeric field",
+      "status": 422
+    },
+    {
+      "case": "unknown extra field",
+      "status": 422
+    },
+    {
+      "case": "extreme outlier Amount=999999, V1=-80",
+      "status": 200
+    },
+    {
+      "case": "empty object",
+      "status": 422
+    },
+    {
+      "case": "JSON array instead of object",
+      "status": 422
+    }
+  ],
+  "server_metrics": {
+    "requests": 2100,
+    "predictions": 24053,
+    "degraded": 0,
+    "validation_errors": 7,
+    "errors": 0,
+    "fallback_rate": 0.0,
+    "latency_ms": {
+      "p50": 20.954,
+      "p95": 801.08,
+      "p99": 1386.133
+    },
+    "window": 2100
+  },
+  "in_process_model_single": {
+    "n": 500,
+    "mean": 14.674,
+    "p50": 12.246,
+    "p95": 28.107,
+    "p99": 44.133,
+    "max": 110.561
+  }
+}

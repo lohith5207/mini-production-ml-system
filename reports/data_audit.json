@@ -1,0 +1,46 @@
+{
+  "source": "OpenML 1597 (ULB credit-card fraud, Sept 2013, 2 days)",
+  "rows_raw": 284807,
+  "duplicates_removed": 1081,
+  "rows_clean": 283726,
+  "overall_fraud_rate_pct": 0.1667,
+  "splits": [
+    {
+      "split": "train",
+      "rows": 198608,
+      "frauds": 366,
+      "fraud_rate_pct": 0.1843,
+      "time_min_s": 0.0,
+      "time_max_s": 132906.0
+    },
+    {
+      "split": "val",
+      "rows": 42558,
+      "frauds": 55,
+      "fraud_rate_pct": 0.1292,
+      "time_min_s": 132906.0,
+      "time_max_s": 151320.0
+    },
+    {
+      "split": "test",
+      "rows": 42560,
+      "frauds": 52,
+      "fraud_rate_pct": 0.1222,
+      "time_min_s": 151320.0,
+      "time_max_s": 172792.0
+    }
+  ],
+  "leakage_checks": {
+    "time_ordering_ok": true,
+    "row_overlap_train_val": 0,
+    "row_overlap_train_test": 0,
+    "row_overlap_val_test": 0,
+    "target_in_features": false,
+    "notes": [
+      "Exact duplicate rows removed before splitting.",
+      "Scaler / model fit on train only (inside sklearn Pipeline).",
+      "Decision threshold tuned on validation only; test scored once.",
+      "Absolute Time not used as a feature (only hour-of-day)."
+    ]
+  }
+}

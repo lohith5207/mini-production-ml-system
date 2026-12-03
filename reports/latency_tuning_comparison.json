@@ -1,0 +1,78 @@
+{
+  "changes": [
+    "engineer_features vectorised with numpy (identical output, verified)",
+    "LightGBM n_jobs=1 at serving time"
+  ],
+  "comparison": {
+    "sequential_single": {
+      "p50": {
+        "before": 17.599,
+        "after": 6.719
+      },
+      "p95": {
+        "before": 21.158,
+        "after": 9.344
+      },
+      "p99": {
+        "before": 23.287,
+        "after": 10.534
+      },
+      "throughput_rps": {
+        "before": 56.0,
+        "after": 145.0
+      }
+    },
+    "concurrent_single": {
+      "p50": {
+        "before": 332.858,
+        "after": 95.489
+      },
+      "p95": {
+        "before": 1167.4,
+        "after": 117.679
+      },
+      "p99": {
+        "before": 1632.063,
+        "after": 125.488
+      },
+      "throughput_rps": {
+        "before": 36.1,
+        "after": 169.5
+      }
+    },
+    "in_process_model_single": {
+      "p50": {
+        "before": 12.246,
+        "after": 4.526
+      },
+      "p95": {
+        "before": 28.107,
+        "after": 5.904
+      },
+      "p99": {
+        "before": 44.133,
+        "after": 7.302
+      }
+    },
+    "batch_100": {
+      "p50": {
+        "before": 39.681,
+        "after": 16.348
+      },
+      "records_per_sec": {
+        "before": 2520.0,
+        "after": 6117.0
+      }
+    },
+    "batch_1000": {
+      "p50": {
+        "before": 114.793,
+        "after": 82.444
+      },
+      "records_per_sec": {
+        "before": 8711.0,
+        "after": 12129.0
+      }
+    }
+  }
+}

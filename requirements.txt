@@ -1,0 +1,18 @@
+# Tested with Python 3.13 on Windows. Versions pinned for reproducibility.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+matplotlib==3.11.2
+
+# serving
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.54.0
+
+# testing / benchmarking
+httpx==0.28.1
+pytest==9.2.0
